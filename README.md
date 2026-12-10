@@ -10,9 +10,22 @@ In order to run this, you will need to have an oculus cv1 heaset and two Oculus 
 git clone https://github.com/LJBoxx/oculus_night_goggles.git
 ```
 
-and see [Sensor README](/sensor/README.md) then [HMD README](/hmd/README.md)
+### macOS (this branch)
+Needs [Homebrew](https://brew.sh). Plug in the headset (HDMI + USB) and one or two sensors, then:
+```
+./nvg.sh setup     # once: installs the libraries
+./nvg.sh edid      # once: lets macOS use the Rift as a display (asks for your password),
+                   #       then unplug and replug the headset's HDMI cable
+./nvg.sh           # builds, turns the headset on, starts both eyes and the control panel
+```
+The control panel opens at http://127.0.0.1:8765 (gain, exposure, black level, calibration, per eye).
+`./nvg.sh stop` stops everything. Sensors work on USB 3 (~50 fps) and USB 2 (~54 fps, compressed).
+See [STRUCTURE.md](/STRUCTURE.md) for how it works and the keyboard shortcuts.
 
-You can build or use the compiled binaries for windows
+### Windows
+The original Windows version is on the [`windows`](https://github.com/LJBoxx/oculus_night_goggles/tree/windows) branch:
+see the [Sensor README](/sensor/README.md) then the [HMD README](/hmd/README.md) there.
+You can build or use the compiled binaries.
 
 ### Mentions
 This repo also contains code from [ouvrt](https://github.com/pH5/ouvrt) and some code insipred from [doc-ok](https://github.com/Doc-Ok/OculusRiftCV1Camera)
