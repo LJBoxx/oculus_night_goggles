@@ -1,0 +1,8 @@
+# macOS build output
+hmd/hmd_mac
+sensor/goggles_mac
+# per-sensor dark-frame calibration (specific to each physical sensor)
+sensor/calibration/
+# generated from the connected headset by nvg.sh edid
+mac/edid/
+__pycache__/
