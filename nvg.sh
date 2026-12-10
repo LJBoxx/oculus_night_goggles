@@ -40,7 +40,7 @@ cmd_build() {
 
     echo "Building sensor/goggles_mac"
     clang -O2 -w "$DIR"/sensor/main.c "$DIR"/sensor/uvc.c "$DIR"/sensor/esp770u.c "$DIR"/sensor/ar0134.c \
-        "${compat[@]}" $(pkg-config --cflags --libs libusb-1.0 sdl2 libturbojpeg) \
+        "${compat[@]}" $(pkg-config --cflags --libs libusb-1.0 sdl2 libturbojpeg) -lobjc \
         -o "$DIR/sensor/goggles_mac"
 }
 

@@ -13,6 +13,11 @@
 #include <netinet/in.h>
 #include <fcntl.h>
 #include <turbojpeg.h>
+#ifdef __APPLE__
+#include <SDL2/SDL_syswm.h>
+#include <objc/runtime.h>
+#include <objc/message.h>
+#endif
 
 #include "uvc.h"
 #include "esp770u.h"
@@ -607,6 +612,21 @@ void poll_control_socket() {
     }
 }
 
+// macOS draws a menu bar on every display, over the top of the eye windows. Raising the
+// windows above it (screen-saver level) makes the eyes cover the whole headset display.
+void raise_above_menu_bar(SDL_Window *win) {
+#ifdef __APPLE__
+    SDL_SysWMinfo info;
+    SDL_VERSION(&info.version);
+    if (!SDL_GetWindowWMInfo(win, &info) || info.subsystem != SDL_SYSWM_COCOA) return;
+    id nswindow = (id)info.info.cocoa.window;
+    const long NSScreenSaverWindowLevel = 1000;
+    ((void (*)(id, SEL, long))objc_msgSend)(nswindow, sel_registerName("setLevel:"), NSScreenSaverWindowLevel);
+#else
+    (void)win;
+#endif
+}
+
 int find_display() {
     // A number picks that display; a name picks the first display whose name contains it
     if (display_name[0] == 0) return display;
@@ -633,6 +653,8 @@ int stream() {
     SDL_Window *win = SDL_CreateWindow(sensor_id == 1 ? "Oculus Cam (right)" : "Oculus Cam (left)",
                                        eye_x, displayBounds.y, eye_w, displayBounds.h, border);
 
+    raise_above_menu_bar(win);
+    SDL_SetWindowPosition(win, eye_x, displayBounds.y); // macOS may have pushed it below the menu bar
     SDL_Renderer *ren = SDL_CreateRenderer(win, -1, SDL_RENDERER_ACCELERATED);
     SDL_RenderSetLogicalSize(ren, FRAME_W, FRAME_H);
     // Use IYUV; for grayscale we only update the Y-plane (first W*H bytes)

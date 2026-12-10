@@ -54,7 +54,8 @@ oculus_night_goggles/
    "Rift NVG". On Windows the same problem exists; CRU can apply the same EDID change.
 3. **Eyes** – `goggles_mac <sensor> <display>` streams one sensor into a borderless window covering
    one half of the display: sensor 0 left eye, sensor 1 right eye. `<display>` is an SDL display
-   number or part of a display name (`nvg.sh` passes `Rift`).
+   number or part of a display name (`nvg.sh` passes `Rift`). The windows are raised above the
+   macOS menu bar, which macOS otherwise draws across the top of the headset display.
 4. **Control panel** – each viewer listens on UDP `127.0.0.1:47100 + sensor` for text commands
    (`status`, `gain N`, `exposure N`, `ae 0|1`, `black N`, `calibrate`, `uncalibrate`, `restart`) and
    answers with its state as JSON. `control_panel.py` serves a page that drives both eyes.
